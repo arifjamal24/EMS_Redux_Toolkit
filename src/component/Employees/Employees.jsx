@@ -2,6 +2,8 @@ import React from 'react'
 import Layout from '../layout/Layout'
 import { CiEdit } from "react-icons/ci";
 import { MdDeleteOutline } from "react-icons/md";
+import { useDispatch } from 'react-redux';
+import { openDeletePopup, openEmployeePopup } from '../../store/features/popup/popup.slice';
 
 const Employees = () => {
     return (
@@ -22,6 +24,9 @@ const Employees = () => {
 }
 
 const EmployeeCard = () => {
+    
+    const dispatch = useDispatch();
+
     return (
         <li className="list-row">
             <div><img className="size-10 rounded-box" alt="Tailwind CSS list item" src="https://img.daisyui.com/images/profile/demo/1@94.webp" /></div>
@@ -32,10 +37,10 @@ const EmployeeCard = () => {
             <p className="list-col-wrap text-xs">
                 "Remaining Reason" became an instant hit, praised for its haunting sound and emotional depth. A viral performance brought it widespread recognition, making it one of Dio Lupa’s most iconic tracks.
             </p>
-            <button className="btn btn-square btn-ghost">
+            <button onClick={()=> dispatch(openEmployeePopup())} className="btn btn-square btn-ghost">
                 <CiEdit className='text-xl' />
             </button>
-            <button className="btn btn-square btn-ghost">
+            <button onClick={()=> dispatch(openDeletePopup())} className="btn btn-square btn-ghost">
                 <MdDeleteOutline className='text-xl' />
             </button>
             <button className="btn btn-square btn-ghost">

@@ -8,8 +8,9 @@ const DeletePopup = () => {
     const dispatch = useDispatch();
     const popup = useSelector(state => state.popup.deletePopup);
 
-    const handleConfirmation = () => {
-        dispatch(deleteEmployee());
+    const handleConfirmation = async () => {
+      await dispatch(deleteEmployee(popup));
+      dispatch(closeDeletePopup())
     }
 
     if (!popup) return null;
@@ -17,7 +18,7 @@ const DeletePopup = () => {
     return (
         <div onClick={() => dispatch(closeDeletePopup())} className='fixed top-0 left-0 w-full h-full
                 bg-black/80 z-20 flex items-center justify-center'>
-            <div className="card w-96 bg-base-100 card-md shadow-sm">
+            <div onClick={(e)=> e.stopPropagation()} className="card w-96 bg-base-100 card-md shadow-sm">
                 <div className="card-body">
                     <h2 className="card-title">Delete</h2>
                     <p>Are you sure want to delete this?</p>

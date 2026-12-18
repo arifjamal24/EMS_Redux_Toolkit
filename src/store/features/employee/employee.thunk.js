@@ -28,6 +28,20 @@ export const postEmployee = createAsyncThunk(
     }
 )
 
+export const updateEmployee = createAsyncThunk(
+    'employee/updateEmployee',
+    async ({id, details}, { rejectWithValue , dispatch}) => {
+        try {
+            const response = await api.put(`employee/${id}`, details)
+            dispatch(getEmployees());
+            return response.data;
+        } catch (error) {
+            return rejectWithValue('Something went wrong')
+        }
+
+    }
+)
+
 export const deleteEmployee = createAsyncThunk(
     'employee/deleteEmployee',
     async (id, { rejectWithValue , dispatch}) => {

@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { getEmployees, postEmployee } from './employee.thunk';
+import { deleteEmployee, getEmployees, postEmployee, updateEmployee } from './employee.thunk';
 
 const initialState = {
     employees: [],
@@ -35,6 +35,32 @@ const employeeSlice = createSlice({
             state.loading = false;
         })
         builder.addCase(postEmployee.rejected, (state, action) => {
+            state.loading = false;
+            state.error = action.payload
+        })
+
+        // update employees all cases
+        builder.addCase(updateEmployee.pending, (state) => {
+            state.loading = true;
+            state.error = null;
+        })
+        builder.addCase(updateEmployee.fulfilled, (state) => {
+            state.loading = false;
+        })
+        builder.addCase(updateEmployee.rejected, (state, action) => {
+            state.loading = false;
+            state.error = action.payload
+        })
+
+        // delete employees all cases
+        builder.addCase(deleteEmployee.pending, (state) => {
+            state.loading = true;
+            state.error = null;
+        })
+        builder.addCase(deleteEmployee.fulfilled, (state) => {
+            state.loading = false;
+        })
+        builder.addCase(deleteEmployee.rejected, (state, action) => {
             state.loading = false;
             state.error = action.payload
         })

@@ -1,11 +1,34 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { closeEmployeePopup } from '../../store/features/popup/popup.slice';
+import { postEmployee } from '../../store/features/employee/employee.thunk';
 
 const EmployeePopup = () => {
 
+    const [formDetails, setFormDetails] = useState({
+        profileUrl: '',
+        name:'',
+        email:'',
+        bio: '',
+        highlight: false
+    });
+
     const dispatch = useDispatch();
     const popup = useSelector(state => state.popup.employeePopup);
+
+    const handleInputChange = (e) => {
+        const {name, value} = e.target;
+        setFormDetails({
+            ...formDetails,
+            [name]: value
+        })
+
+    }
+
+    const handleSubmit = async () => {
+      await dispatch(postEmployee(formDetails))
+      dispatch(closeEmployeePopup())
+    }
 
         if(!popup) return null;
     
@@ -16,18 +39,18 @@ const EmployeePopup = () => {
                 <legend className="fieldset-legend">Employee Detail</legend>
 
                 <label className="label">Profile Url</label>
-                <input type="text" className="input" placeholder="Profile Url" />
+                <input type="text" name='profileUrl' onChange={handleInputChange} className="input" placeholder="Profile Url" />
 
                 <label className="label">Name</label>
-                <input type="text" className="input" placeholder="Name" />
+                <input type="text" name='name' onChange={handleInputChange} className="input" placeholder="Name" />
 
                 <label className="label">Email</label>
-                <input type="email" className="input" placeholder="Email" />
+                <input type="email" name='email' onChange={handleInputChange} className="input" placeholder="Email" />
 
                 <label className="label">Bio</label>
-                <textarea className="textarea" placeholder="Bio"></textarea>
+                <textarea name='bio' onChange={handleInputChange} className="textarea" placeholder="Bio"></textarea>
 
-                <button className="btn btn-neutral mt-4">Submit</button>
+                <button onClick={handleSubmit} className="btn btn-neutral mt-4">Submit</button>
             </fieldset>
         </div>
     )

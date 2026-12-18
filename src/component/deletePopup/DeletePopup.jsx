@@ -1,11 +1,16 @@
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { closeDeletePopup } from '../../store/features/popup/popup.slice';
+import { deleteEmployee } from '../../store/features/employee/employee.thunk';
 
 const DeletePopup = () => {
 
     const dispatch = useDispatch();
     const popup = useSelector(state => state.popup.deletePopup);
+
+    const handleConfirmation = () => {
+        dispatch(deleteEmployee());
+    }
 
     if (!popup) return null;
 
@@ -19,7 +24,7 @@ const DeletePopup = () => {
 
                     <div className="justify-end card-actions mt-6">
                         <button onClick={() => { closeDeletePopup() }} className="btn btn-primary">No</button>
-                        <button className="btn btn-primary">Yes</button>
+                        <button onClick={handleConfirmation} className="btn btn-primary">Yes</button>
                     </div>
                 </div>
             </div>
